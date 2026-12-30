@@ -1,4 +1,4 @@
-"""Bygger index.html av src.html med typsnitten inbäddade. Kör: python3 build.py"""
+"""Bygger index.html av src.html och kor.js med typsnitten inbäddade. Kör: python3 build.py"""
 import base64
 from pathlib import Path
 R = Path(__file__).parent
@@ -11,5 +11,6 @@ css = '\n'.join([
     face('Bodoni Moda', 'bodoni-moda-latin-wght-normal.woff2', '400 900'),
     face('Bodoni Moda', 'bodoni-moda-latin-wght-italic.woff2', '400 900', 'italic'),
 ])
-(R / 'index.html').write_text((R / 'src.html').read_text(encoding='utf-8').replace('/*FONTS*/', css), encoding='utf-8')
+html = (R / 'src.html').read_text(encoding='utf-8').replace('/*FONTS*/', css).replace('/*KOR*/', (R / 'kor.js').read_text(encoding='utf-8'))
+(R / 'index.html').write_text(html, encoding='utf-8')
 print('index.html klar')

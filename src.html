@@ -62,6 +62,31 @@ label:has(:focus-visible){outline:2px solid var(--voice);outline-offset:3px}
 #res dl{margin:0;display:grid}
 #res dl div{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:10px 0;border-top:1px solid #f1c6b833}
 #res dt{color:var(--rose)}#res dd{margin:0;font-weight:600;text-align:right}
+#res dt{display:flex;align-items:center;gap:10px}
+.kor .solo,body:not(.kor) #kstat{display:none!important}
+#kstat{display:flex;align-items:center;gap:clamp(18px,3vw,44px)}#kstat svg{align-self:center}#kstat .who{color:var(--ivory)}
+button:disabled{opacity:.45;cursor:default}.main:disabled:hover{background:var(--ivory)}
+#pause p{text-align:center}
+#kin{display:flex;gap:26px;align-items:center}#qr{flex:none;width:clamp(180px,30vh,250px);aspect-ratio:1;background:var(--ivory);border-radius:14px;overflow:hidden}#qr svg{display:block;width:100%}
+#kin p b{color:var(--ivory);font-weight:600;overflow-wrap:anywhere}#kcode{font-weight:700;font-size:44px;line-height:1.2;letter-spacing:.12em;margin-top:8px}
+#kslots{list-style:none;margin:0;padding:0;border-bottom:1px solid #f1c6b833}
+#kslots li{display:flex;align-items:center;gap:14px;min-height:54px;border-top:1px solid #f1c6b833}#kslots b{font-weight:600;font-size:19px;flex:1}#kslots li>span{color:var(--rose);font-size:15px}
+#kslots i{width:34px;height:34px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #f1c6b855}#kslots .quiet{font-size:15px}
+#kmsg{color:var(--rose);font-size:15px}#kerr{color:var(--ivory);font-weight:500}
+#dbg{position:fixed;z-index:5;right:16px;top:76px;width:300px;padding:14px 16px;background:#1d060ce6;border-radius:12px;font-size:13px;line-height:1.45;font-variant-numeric:tabular-nums}
+.dr{display:grid;padding-bottom:10px}.dr b{font-size:15px}.bar{position:relative;height:10px;background:#fff2;margin:3px 0}.bar i{display:block;height:100%}.bar u{position:absolute;top:-2px;bottom:-2px;width:2px;background:#fff}
+#dbgSet label{display:block}#dbgSet input{width:100%;accent-color:var(--ivory)}
+#mob{position:fixed;z-index:6;inset:0;background:var(--c,var(--ground));overflow-y:auto}
+#mJoin{min-height:100%;display:flex;flex-direction:column;justify-content:center;gap:20px;padding:28px 26px;max-width:460px;margin:auto}#mJoin h1{font-size:76px}
+#mJoin label{color:var(--rose);font-size:15px;display:grid;gap:6px}#mJoin input{font:600 22px "Familjen Grotesk",sans-serif;color:var(--deep);background:var(--ivory);border:0;border-radius:12px;min-height:56px;padding:0 16px;width:100%}
+#mCode{text-transform:uppercase;letter-spacing:.2em}#mErr{color:var(--ivory);font-weight:600}
+#mob.on{color:#3b0a17;user-select:none;-webkit-user-select:none}#mob.on p,#mob.on .quiet{color:#3b0a17}#mob.on .quiet{text-decoration-color:#3b0a1766}
+#mPlay{height:100%;min-height:440px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:26px 22px 30px;text-align:center}
+#mPlay header{display:flex;align-items:center;gap:10px;font-size:22px}#mSym,#mBig{display:grid}
+#mRing{position:relative;width:min(74vw,44vh);aspect-ratio:1;display:grid;place-items:center;border-radius:50%;transition:background .15s}#mRing svg{grid-area:1/1}#mRing>svg{position:absolute;inset:0;transform:rotate(-90deg)}
+#mTone{font:italic 500 min(38vw,23vh)/1 "Bodoni Moda",Didot,serif;grid-area:1/1}#mTone small{font-size:.5em;vertical-align:.6em;margin-left:.04em}#mBig{grid-area:1/1}
+#mText{min-height:128px;display:grid;justify-items:center;align-content:start;gap:6px}#mob h2{font:600 30px/1.15 "Familjen Grotesk",sans-serif;letter-spacing:0}
+#mPlay.hit #mRing{background:#3b0a17;color:var(--c)}
 #err{color:var(--ivory);border-left:0;font-weight:500}
 @media(max-width:859px){
  #modes label:not(:has(:checked)) span{display:none}
@@ -71,6 +96,7 @@ label:has(:focus-visible){outline:2px solid var(--voice);outline-offset:3px}
  #hud .end{gap:10px}#queue{justify-content:flex-start;gap:16px;font-size:15px;overflow:hidden}#queue .now{font-size:17px}#foot{justify-content:flex-start;padding-right:150px;text-align:left}#cue{font-size:22px}
 }
 @media(max-height:980px) and (min-width:860px){.panel{gap:17px}h1{font-size:72px}#modes label{padding:7px 0}.pair{gap:4px 40px}}
+@media(max-height:900px) and (min-width:860px){#modes label:not(:has(:checked)) span{display:none}}
 @media(max-height:760px) and (min-width:860px){#menu>p:not([role]){display:none}.panel{gap:14px}h1{font-size:56px}#modes label{padding:5px 0}.pair{gap:4px 32px}.opts{gap:0 14px}#modes label:not(:has(:checked)) span{display:none}}
 </style>
 </head>
@@ -85,6 +111,7 @@ label:has(:focus-visible){outline:2px solid var(--voice);outline-offset:3px}
     <label><div><input type="radio" name="mode" value="ear"><b>Bara gehör</b><span>Du ser vilken ton du ska ta, men inte var din röst ligger.</span></div><i></i></label>
     <label><div><input type="radio" name="mode" value="int"><b>Intervall</b><span>Du får ett intervall, till exempel en ters upp, och hittar tonen själv.</span></div><i></i></label>
     <label><div><input type="radio" name="mode" value="tri"><b>Treklang</b><span>Tre eller fyra toner faller samtidigt i olika fart. Ta dem i valfri ordning.</span></div><i></i></label>
+    <label><div><input type="radio" name="mode" value="kor"><b>Kör!</b><span>Två till fyra spelare, var och en med sin mobil. Du kan bara låsa upp din egen färg.</span></div><i></i></label>
   </fieldset>
   <div class="pair">
     <fieldset><legend>Toner</legend><div class="opts">
@@ -99,12 +126,12 @@ label:has(:focus-visible){outline:2px solid var(--voice);outline-offset:3px}
     <fieldset><legend>Klang</legend><div class="opts">
       <label><input type="radio" name="snd" value="on" checked><span id="sndOn">Tonerna spelas först</span></label>
       <label><input type="radio" name="snd" value="off"><span>Bara startton</span></label></div></fieldset>
-    <fieldset><legend>Kommande intervall</legend><div class="opts">
+    <fieldset id="tipsF"><legend>Kommande intervall</legend><div class="opts">
       <label><input type="radio" name="tips" value="on"><span>Visas</span></label>
       <label><input type="radio" name="tips" value="off" checked><span>Dolda</span></label></div></fieldset>
   </div>
   <p id="err" role="alert" hidden></p>
-  <div class="row"><button class="main" id="go">Spela med mikrofonen</button><button class="quiet" id="goMouse">Prova utan mikrofon</button></div>
+  <div class="row"><button class="main" id="go">Spela med mikrofonen</button><button class="quiet" id="goMouse">Prova utan mikrofon</button><button class="quiet" id="goJoin" hidden>Gå med i ett rum</button></div>
   <button class="quiet" id="recal" style="align-self:start" hidden></button>
 </main>
 
@@ -116,16 +143,41 @@ label:has(:focus-visible){outline:2px solid var(--voice);outline-offset:3px}
 </section>
 
 <header id="hud" hidden>
-  <div class="stat"><span class="num" id="sHit">0</span><span id="sOf">av 20 satta</span></div>
-  <div class="stat"><span class="num" id="sPts">0</span><span>poäng</span></div>
-  <div class="stat"><span class="num" id="sRow">0</span><span>i rad</span></div>
+  <div class="stat solo"><span class="num" id="sHit">0</span><span id="sOf">av 20 satta</span></div>
+  <div class="stat solo"><span class="num" id="sPts">0</span><span>poäng</span></div>
+  <div class="stat solo"><span class="num" id="sRow">0</span><span>i rad</span></div>
+  <div id="kstat"></div>
   <div class="end"><button class="quiet" id="bPause">Pausa</button></div>
 </header>
 <ol id="queue" aria-label="Kommande intervall" hidden></ol>
 <footer id="foot" hidden><div id="cue" role="status"></div></footer>
 <button class="quiet" id="again" hidden>Hör igen</button>
 
-<section id="pause" hidden><h2>Pausat</h2><div class="row"><button class="main" id="bResume">Fortsätt</button><button class="quiet" id="bQuit">Avsluta rundan</button></div></section>
+<section id="pause" hidden><h2 id="pHead">Pausat</h2><p id="pText" hidden></p><div class="row"><button class="main" id="bResume">Fortsätt</button><button class="quiet" id="bQuit">Avsluta rundan</button></div></section>
+
+<section class="panel" id="lobby" hidden>
+  <h1>Kör!</h1>
+  <div id="kin"><div id="qr"></div><div><p>Skanna med mobilen, eller öppna <b id="kurl"></b> och skriv koden</p><div id="kcode"></div></div></div>
+  <ul id="kslots"></ul>
+  <p id="kerr" role="alert" hidden></p>
+  <div class="row"><button class="main" id="kgo" disabled>Starta</button><button class="quiet" id="kback">Tillbaka</button><span id="kmsg" role="status"></span></div>
+</section>
+<aside id="dbg" hidden><div id="dbgRows"></div><div id="dbgSet"></div></aside>
+
+<section id="mob" hidden>
+  <form id="mJoin" autocomplete="off">
+    <h1>Kör!</h1><p>Håll mobilen nära munnen när du sjunger. Den skickar bara vilken ton du tar, aldrig ljudet.</p>
+    <label id="mCodeL">Rumskod<input id="mCode" maxlength="4" autocapitalize="characters" autocorrect="off" spellcheck="false"></label>
+    <label>Ditt namn<input id="mName" maxlength="12" autocorrect="off" spellcheck="false"></label>
+    <p id="mErr" role="alert" hidden></p>
+    <button class="main" id="mGo">Gå med</button><button type="button" class="quiet" id="mBack">Spela själv i stället</button>
+  </form>
+  <div id="mPlay" hidden>
+    <header><span id="mSym"></span><b id="mWho"></b></header>
+    <div id="mRing"><svg viewBox="0 0 190 190" fill="none"><circle cx="95" cy="95" r="90" stroke="#3b0a1730" stroke-width="5"/><circle id="mArc" cx="95" cy="95" r="90" stroke="#3b0a17" stroke-width="9" pathLength="1" stroke-dasharray="0 2"/></svg><span id="mTone"></span><span id="mBig"></span></div>
+    <div id="mText"><h2 id="mMsg" role="status"></h2><p id="mSub"></p><button class="quiet" id="mRecal">Humma in dig på nytt</button></div>
+  </div>
+</section>
 
 <section class="panel" id="res" hidden>
   <h2 id="rHead"></h2><p id="rText"></p><dl id="rList"></dl>
@@ -163,10 +215,10 @@ function tone(m,dur=TONE,vol=.5,delay=0){
   f.connect(g);g.connect(out);
   [[1,.6],[2,.28],[3,.14],[4,.07],[5,.03]].forEach(([n,a])=>{const o=ac.createOscillator(),v=ac.createGain();o.frequency.value=hz(m)*n;o.detune.value=(n%2?1:-1)*1.5;v.gain.value=a;o.connect(v);v.connect(f);o.start(t);o.stop(t+dur+.4)});
 }
-async function openMic(){
+async function openMic(agc=true){
   if(mic?.active)return;
   if(!navigator.mediaDevices?.getUserMedia)throw{name:'Unsupported'};
-  mic=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:true}});
+  mic=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:agc}});
   ana=ac.createAnalyser();ana.fftSize=ac.sampleRate>50000?4096:2048;buf=new Float32Array(ana.fftSize);
   ac.createMediaStreamSource(mic).connect(ana);
 }
@@ -183,7 +235,7 @@ function detect(x,sr){
   if(t>=max)return null;
   while(t+1<max&&d[t+1]<d[t])t++;
   const a=d[t-1],b=d[t],c=d[t+1],p=t+(a-c)/(2*(a-2*b+c)||1);
-  return[69+12*Math.log2(sr/p/440),clamp(rms*9,.25,1)];
+  return[69+12*Math.log2(sr/p/440),clamp(rms*9,.25,1),rms];
 }
 
 /* ---------- Tillstånd ---------- */
@@ -191,7 +243,7 @@ let state='menu',useMouse=false,tonic=57,calibrated=false,clock=0;
 let S=SCALES[5],cfg={mode:'see',scale:'5',tempo:6.5};
 const blind=()=>cfg.mode==='ear'&&!G?.demo;   // bara gehör: röstens läge döljs tills tonen är avgjord
 const mute=()=>!cfg.snd&&!G?.demo;            // klang av: inget spelas efter starttonen
-const tri=()=>cfg.mode==='tri'&&!G?.demo, hold=()=>tri()?.4:HOLD;
+const tri=()=>cfg.mode==='tri'&&!G?.demo, hold=()=>K?KOR.HOLD:tri()?.4:HOLD;
 const WAVES=[3,3,3,4,4,4], ARP=.5;   // treklang: antal toner per våg, tid mellan tonerna när klangen spelas upp
 let wave=null;                    // tonerna som faller samtidigt i treklang
 let G=null;                       // rundan
@@ -200,7 +252,7 @@ let voice={on:false,midi:0,st:0,x:0,level:0,hist:[]},ptr={down:false,x:0};
 const pick=n=>document.querySelector(`[name=${n}]:checked`).value;
 
 function setScale(k){S=SCALES[k];strings=S.map(st=>({st,amp:0,hits:[]}))}
-function readCfg(){cfg={mode:pick('mode'),scale:pick('scale'),tempo:+pick('tempo'),snd:pick('snd')==='on',tips:pick('tips')==='on'};store.set('cfg',cfg)}
+function readCfg(){cfg={mode:pick('mode'),scale:pick('scale'),tempo:+pick('tempo'),snd:pick('snd')==='on',tips:pick('tips')==='on'};store.set('cfg',cfg);if(cfg.mode==='kor')cfg.tips=false}
 function newRound(demo){
   setScale(cfg.scale);G={demo,i:0,hit:0,pts:0,row:0,best:0,log:[],last:null};note=null;wave=null;
   G.total=tri()?WAVES.reduce((a,n)=>a+Math.min(n,S.length),0):ROUND;$('sOf').textContent=`av ${G.total} satta`;
@@ -297,16 +349,16 @@ function hud(){$('sHit').textContent=G.hit;$('sPts').textContent=G.pts;$('sRow')
 
 /* ---------- Röst ---------- */
 function readVoice(dt){
-  let m=null,l=0;
+  let m=null,l=0,raw=0;
   if(G?.demo){
     if(note&&note.phase==='fall'){const k=Math.exp(-note.p*7);m=tonic+note.st+k*(note.st>3?-3:3)+Math.sin(clock*9)*.12;l=.6;if(note.p<.12)m=null}
   }else if(useMouse){
     if(ptr.down){m=tonic+stOf(ptr.x);l=.6}
     if(humGain){humGain.gain.setTargetAtTime(ptr.down&&state==='play'?.12:0,ac.currentTime,.03);if(m)humOsc.frequency.setTargetAtTime(hz(m),ac.currentTime,.015)}
-  }else if(ana){ana.getFloatTimeDomainData(buf);const r=detect(buf,ac.sampleRate);if(r)[m,l]=r}
+  }else if(ana){ana.getFloatTimeDomainData(buf);const r=detect(buf,ac.sampleRate);if(r)[m,l,raw]=r}
   const v=voice,h=v.hist;
   if(m==null){v.miss=(v.miss||0)+dt;if(v.miss>.12){v.on=false;h.length=0}v.level*=.85;return}
-  v.miss=0;h.push(m);if(h.length>5)h.shift();
+  v.miss=0;v.raw=v.on?v.raw+(raw-v.raw)*.35:raw;h.push(m);if(h.length>5)h.shift();
   if(h.length<3&&!G?.demo&&!useMouse)return;
   v.midi=[...h].sort((a,b)=>a-b)[h.length>>1];
   let st=v.midi-tonic;const lo=-2.5,hi=Math.max(9.5,S.at(-1)+2.5);while(st<lo)st+=12;while(st>hi)st-=12;
@@ -327,8 +379,9 @@ function stepCal(dt){
 
 /* ---------- Flöde ---------- */
 function screen(s){
+  if(s==='menu')kclose();document.body.classList.toggle('kor',!!K);show('lobby',s==='lobby');show('mob',s==='mob');
   state=s;show('menu',s==='menu');show('calib',s==='calib');show('hud',s==='play');show('foot',s==='play');show('res',s==='done');show('pause',false);show('again',s==='play');if(s!=='play')show('queue',false);
-  if(s==='menu'){$('recal').hidden=!calibrated;$('recal').textContent=`Grundton ${name(tonic)}. Ställ in röstläget på nytt`;newRound(true)}
+  if(s==='menu'){$('recal').hidden=!calibrated||pick('mode')==='kor';$('recal').textContent=`Grundton ${name(tonic)}. Ställ in röstläget på nytt`;newRound(true)}
 }
 function begin(){
   newRound(false);screen('play');hud();queue();cue(useMouse?'Håll in och dra i sidled':(mute()?'Starttonen är ':'Grundton ')+name(tonic));
@@ -357,15 +410,15 @@ function finish(){
   $('rList').replaceChildren(...rows.map(([a,b])=>{const d=document.createElement('div'),t=document.createElement('dt'),v=document.createElement('dd');t.textContent=a;v.textContent=b;d.append(t,v);return d}));
   trail=[];voice.on=false;screen('done');$('bRe').focus({preventScroll:true});
 }
-function pause(){if(state!=='play')return;state='pause';show('pause',true);if(humGain)humGain.gain.value=0;$('bResume').focus()}
-function resume(){state='play';show('pause',false);if(wave){if(!wave.fall){wave.t=0;wave.notes.forEach((n,i)=>n.t=-i*wave.arp)}if(left().length&&!mute())playWave()}else if(note&&note.phase!=='after'&&!mute()){playCue();note.gate=note.t+TONE+GATE}}
+function pause(){if(state!=='play')return;state='pause';if(K)kpause(true);else{$('pHead').textContent='Pausat';show('pText',false);$('bResume').textContent='Fortsätt'}show('pause',true);if(humGain)humGain.gain.value=0;$('bResume').focus()}
+function resume(){if(K&&!kresume())return;state='play';show('pause',false);if(wave){if(!wave.fall){wave.t=0;wave.notes.forEach((n,i)=>n.t=-i*wave.arp)}if(left().length&&!mute())playWave()}else if(note&&note.phase!=='after'&&!mute()){playCue();note.gate=note.t+TONE+GATE}}
 function again(){if(state==='play'&&wave){if(wave.fall&&wave.t>wave.gate&&left().length)playWave();return}if(state==='play'&&note?.phase==='fall'&&note.t>note.gate){playCue();note.gate=note.t+TONE+GATE;voice.on=false;voice.hist=[]}}
 
-$('go').onclick=()=>start();$('recal').onclick=()=>start(true);
+$('go').onclick=()=>pick('mode')==='kor'?kroom():start();$('recal').onclick=()=>start(true);
 $('goMouse').onclick=()=>{readCfg();audio();useMouse=true;tonic=57;calibrated=false;if(!humOsc){humOsc=ac.createOscillator();humOsc.type='triangle';humGain=ac.createGain();humGain.gain.value=0;humOsc.connect(humGain);humGain.connect(out);humOsc.start()}begin()};
 $('calBack').onclick=()=>{closeMic();screen('menu')};
-$('bPause').onclick=pause;$('bResume').onclick=resume;$('bQuit').onclick=()=>{closeMic();screen('menu')};
-$('bRe').onclick=()=>useMouse?begin():start();$('bMenu').onclick=()=>screen('menu');$('again').onclick=again;
+$('bPause').onclick=pause;$('bResume').onclick=resume;$('bQuit').onclick=()=>{if(K)return krest();closeMic();screen('menu')};
+$('bRe').onclick=()=>K?kbegin():useMouse?begin():start();$('bMenu').onclick=()=>screen('menu');$('again').onclick=again;
 document.addEventListener('visibilitychange',()=>document.hidden&&pause());
 addEventListener('keydown',e=>{if(e.key==='Escape')state==='pause'?resume():pause();if(e.code==='Space'&&state==='play'&&e.target.tagName!=='BUTTON'){e.preventDefault();again()}});
 document.querySelectorAll('[name=scale]').forEach(e=>e.onchange=()=>{readCfg();newRound(true)});
@@ -375,7 +428,7 @@ const cv=$('c'),g=cv.getContext('2d');let W,H,R=null;
 cv.onpointerdown=e=>{ptr={down:true,x:e.clientX};cv.setPointerCapture(e.pointerId)};cv.onpointermove=e=>ptr.x=e.clientX;cv.onpointerup=cv.onpointercancel=()=>ptr.down=false;
 function size(){const d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;g.setTransform(d,0,0,d,0,0);R=goal()}
 function goal(){
-  const side=state==='menu'||state==='done',wide=W>=860;
+  const side=state==='menu'||state==='done'||state==='lobby',wide=W>=860;
   if(side)return wide?{l:Math.max(W*.52,W-900),r:W-W*.045,t:0,b:H-46,n:H<980?.22:.3}:{l:16,r:W-16,t:0,b:H*.33-34,n:.26};
   const m=Math.max(14,(W-1140)/2);return{l:m,r:W-m,t:68,b:H-(cfg.tips?168:142),n:.16};
 }
@@ -418,22 +471,24 @@ function draw(){
   strings.forEach(drawString);
   const big=(R.r-R.l)/strings.length>58,pr=big?8:6;
   strings.forEach(s=>{const x=xOf(s.st);
-    s.hits.forEach((ok,i)=>{const y=R.b-pr-3-i*(pr*2+3);if(ok)pearl(x,y,pr);else{g.fillStyle='#5c1424';g.strokeStyle='#f1c6b8';g.lineWidth=1.5;g.beginPath();g.arc(x,y,pr-1,0,7);g.fill();g.stroke()}});
+    s.hits.forEach((ok,i)=>{const y=R.b-pr-3-i*(pr*2+3);if(ok.i>=0)kpearl(x,y,pr,ok.i);else if(ok)pearl(x,y,pr);else{g.fillStyle='#5c1424';g.strokeStyle='#f1c6b8';g.lineWidth=1.5;g.beginPath();g.arc(x,y,pr-1,0,7);g.fill();g.stroke()}});
     g.fillStyle=s.amp>.25?'#fff4ec':'#f1c6b8';g.font=`italic 500 ${big?23:16}px "Bodoni Moda",Didot,serif`;g.textAlign='center';g.fillText(name(tonic+s.st),x,R.b+(big?33:27))});
   ghost.forEach(o=>curve(o.pts,o.a));if(!blind()||note?.phase==='after')curve(trail,.95);   // i bara gehör visas röstens väg först i efterhand
-  rings.forEach(r=>{const k=r.t/.7;g.globalAlpha=(1-k)**2;g.strokeStyle='#a8e4ff';g.lineWidth=2.5;for(const m of[1,1.7]){g.beginPath();g.arc(r.x,r.y,18+k*46*m,0,7);g.stroke()}g.globalAlpha=1});
+  rings.forEach(r=>{const k=r.t/.7;g.globalAlpha=(1-k)**2;g.strokeStyle=r.c||'#a8e4ff';g.lineWidth=2.5;for(const m of[1,1.7]){g.beginPath();g.arc(r.x,r.y,18+k*46*m,0,7);g.stroke()}g.globalAlpha=1});
   if(wave?.live){                                    // rösten är en ljusstråle som når pärlor på alla höjder
     const x=voice.x,y0=neck(x)+10;g.lineCap='butt';g.strokeStyle='#a8e4ff';g.globalAlpha=.16;g.lineWidth=16+voice.level*16;g.beginPath();g.moveTo(x,y0);g.lineTo(x,R.b);g.stroke();
     g.globalAlpha=.95;g.lineWidth=2.5;g.beginPath();g.moveTo(x,y0);g.lineTo(x,R.b);g.stroke();g.globalAlpha=1;g.fillStyle='#a8e4ff';g.beginPath();g.arc(x,R.b+1,6,0,7);g.fill()}
+  if(K)kbeams();
   for(const n of wave?wave.notes:note?[note]:[]){
     if(n.t<0)continue;
-    const x=xOf(n.st),y=n.y,r=big?17:13,open=n.phase!=='after';
+    const x=xOf(n.st),y=n.y,r=n.own?(big?22:17):big?17:13,open=n.phase!=='after';
     if(open&&!wave){const q=g.createLinearGradient(R.l,0,R.r,0);q.addColorStop(0,'#fff4ec00');q.addColorStop(.12,'#fff4ecaa');q.addColorStop(.88,'#fff4ecaa');q.addColorStop(1,'#fff4ec00');g.strokeStyle=q;g.lineWidth=n.shown?1:2;g.beginPath();g.moveTo(R.l,y);g.lineTo(R.r,y);g.stroke()}
     if(n.shown){
       const u=n.phase==='after'?clamp(n.t/.45,0,1):0,e=u*u,s=strings.find(s=>s.st===n.st),ty=R.b-pr-3-(s.hits.length-1)*(pr*2+3);
-      if(open){pearl(x,y,r*(n.phase==='listen'?.85+.15*Math.min(1,n.t*6):1));
-        if(n.held){g.strokeStyle='#a8e4ff';g.lineWidth=4;g.beginPath();g.arc(x,y,r+7,-Math.PI/2,-Math.PI/2+Math.PI*2*n.held/hold());g.stroke()}}
-      else if(u<1&&n.ok)pearl(x,y+(ty-y)*e,r+(pr-r)*e);
+      const ball=(x,y,r)=>n.own?kpearl(x,y,r,n.own.i):pearl(x,y,r);
+      if(open){ball(x,y,r*(n.phase==='listen'?.85+.15*Math.min(1,n.t*6):1));
+        if(n.held){g.strokeStyle=n.own?COL[n.own.i]:'#a8e4ff';g.lineWidth=4;g.beginPath();g.arc(x,y,r+7,-Math.PI/2,-Math.PI/2+Math.PI*2*n.held/hold());g.stroke()}}
+      else if(u<1&&n.ok)ball(x,y+(ty-y)*e,r+(pr-r)*e);
       else if(!n.ok&&n.t<.8){g.globalAlpha=1-n.t/.8;g.strokeStyle='#fff4ec';g.lineWidth=2;g.beginPath();g.arc(x,y,r+n.t*14,0,7);g.stroke();g.globalAlpha=1}
     }
     if(open&&n.live&&blind()){g.strokeStyle='#a8e4ff';g.globalAlpha=.55;g.lineWidth=2;g.beginPath();g.arc(x,y,r+13+voice.level*12,0,7);g.stroke();g.globalAlpha=1}
@@ -441,6 +496,8 @@ function draw(){
       if(!n.shown&&n.held){g.strokeStyle='#a8e4ff';g.lineWidth=4;g.beginPath();g.arc(vx,y,r+7,-Math.PI/2,-Math.PI/2+Math.PI*2*n.held/hold());g.stroke()}}
   }
 }
+
+/*KOR*/
 
 /* ---------- Spelloop ---------- */
 function step(dt){
@@ -451,7 +508,9 @@ function step(dt){
   strings.forEach(s=>{s.amp*=Math.exp(-dt*2.6);if(s.amp<.01)s.amp=0});
   rings.forEach(r=>r.t+=dt);rings=rings.filter(r=>r.t<.7);
   ghost.forEach(o=>o.a-=dt*.6);ghost=ghost.filter(o=>o.a>0);
+  if(M)return mstep(dt);
   if(!G||(state!=='play'&&state!=='menu'))return;
+  if(K)return kstep(dt);
   if(tri())return stepWave(dt);
   if(!note){G.wait-=dt;if(G.wait<=0)nextNote();return}
   const n=note,y0=topY(),y1=R.b-8;n.t+=dt;
@@ -471,17 +530,19 @@ function step(dt){
   }else if(n.t>(n.ok?1:1.6)){note=null;G.wait=.15}
 }
 let last=0;
-function frame(t){requestAnimationFrame(frame);const dt=Math.min(.05,(t-last)/1000||0);last=t;if(state!=='pause')step(dt);draw()}
+function frame(t){requestAnimationFrame(frame);const dt=Math.min(.05,(t-last)/1000||0);last=t;if(K)ktick();if(state!=='pause')step(dt);if(!M)draw()}
 
 const saved=store.get('cfg');if(saved)for(const k of['mode','scale','tempo']){const e=document.querySelector(`[name=${k}][value="${saved[k]}"]`);if(e)e.checked=true}
 if(saved?.tips)document.querySelector('[name=tips][value=on]').checked=true;
-const sndFor=store.get('klang')||{see:true,ear:false,int:true,tri:true};   // klangvalet minns varje övning för sig
+const sndFor={see:true,ear:false,int:true,tri:true,kor:true,...store.get('klang')};   // klangvalet minns varje övning för sig
 const syncSnd=()=>{$('sndOn').textContent=pick('mode')==='int'?'Grundton före varje':'Tonerna spelas först';document.querySelector(`[name=snd][value=${sndFor[pick('mode')]?'on':'off'}]`).checked=true};
-document.querySelectorAll('[name=mode]').forEach(e=>e.addEventListener('change',()=>{syncSnd();readCfg()}));
+document.querySelectorAll('[name=mode]').forEach(e=>e.addEventListener('change',()=>{syncSnd();readCfg();syncMode()}));
 document.querySelectorAll('[name=snd]').forEach(e=>e.addEventListener('change',()=>{sndFor[pick('mode')]=pick('snd')==='on';store.set('klang',sndFor);readCfg()}));
-syncSnd();readCfg();setScale(cfg.scale);addEventListener('resize',size);size();screen('menu');R=goal();
-document.fonts?.load('italic 500 20px "Bodoni Moda"');requestAnimationFrame(frame);
-window.__tonfall={detect,get s(){return{state,note,wave,G,tonic,voice}},xOf};
+const syncMode=()=>{const k=pick('mode')==='kor';$('go').textContent=k?'Skapa rum':'Spela med mikrofonen';show('goMouse',!k);show('goJoin',k);show('tipsF',!k)};
+syncSnd();readCfg();syncMode();setScale(cfg.scale);addEventListener('resize',size);size();screen('menu');R=goal();
+document.fonts?.load('italic 500 20px "Bodoni Moda"');if(/^#[a-z]{4}$/i.test(location.hash))kmob(location.hash.slice(1).toUpperCase());
+requestAnimationFrame(frame);
+window.__tonfall={detect,KOR,get K(){return K},get M(){return M},get s(){return{state,note,wave,G,tonic,voice}},xOf};
 }
 </script>
 </body>

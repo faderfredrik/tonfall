@@ -1,6 +1,7 @@
 """Spelar en hel runda i varje läge med musen, och kalibrerar med en syntetisk ton som mikrofon.
-Kräver: pip install playwright, samt Google Chrome. Kör: python3 tests/smoke.py"""
-import math, struct, tempfile, wave
+Kräver: pip install playwright, samt Google Chrome. Kör: python3 tests/smoke.py
+Ett eller flera lägen för sig: python3 tests/smoke.py see ear"""
+import math, struct, sys, tempfile, wave
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 URL = (Path(__file__).parent.parent / 'index.html').resolve().as_uri()
@@ -19,7 +20,7 @@ with sync_playwright() as p:
     pg = page(); title = pg.inner_text('h1'); pg.click('#go')
     pg.wait_for_function("__tonfall.s.state==='play'", timeout=30000)
     tonic = pg.evaluate('__tonfall.s.tonic'); print(title, '| mikrofon: grundton', tonic); assert tonic == 48; pg.close()
-    for mode in ('see', 'ear', 'int', 'tri'):
+    for mode in sys.argv[1:] or ('see', 'ear', 'int', 'tri'):
         pg = page(); pg.click(f'label:has([value={mode}])'); pg.click('label:has([name=tips][value=on])'); pg.click('label:has([name=tempo][value="4"])')
         pg.click('#goMouse'); pg.mouse.move(640, 400); pg.mouse.down()
         while (x := pg.evaluate(STATE)) is not None:
